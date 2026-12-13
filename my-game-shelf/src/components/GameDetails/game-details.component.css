@@ -1,0 +1,123 @@
+/* src/components/GameDetails/game-details.component.css */
+
+/* ficha flotante: el top lo calcula el componente (debajo de la repisa si entra
+   en el viewport, superpuesta si no) */
+.game-details {
+	position: fixed;
+	left: 0;
+	right: 0;
+	margin-inline: auto;
+	z-index: 30;
+	max-height: 60vh;
+	overflow: auto;
+	padding: 14px 18px;
+	border-radius: 10px;
+	/* opaca: al tapar la repisa no tiene que transparentarse */
+	background: rgba(26, 26, 26, 0.94);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	color: #fff;
+	/* misma fuente que los lomos */
+	font-family: Arial, sans-serif;
+}
+
+.game-details-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px 24px;
+}
+
+.game-details-main {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.game-details-title {
+	margin: 0 0 4px;
+	font-size: 16px;
+	font-weight: bold;
+	text-transform: uppercase;
+}
+
+.game-details-description {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+	color: #e6e6e6;
+}
+
+.game-details-genres {
+	margin: 4px 0 0;
+	font-size: 12px;
+	color: #b9b9b9;
+}
+
+.game-details-release {
+	margin: 4px 0 0;
+	font-size: 12px;
+	color: #8f8f8f;
+}
+
+.game-details-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.game-details-tag {
+	font-size: 11px;
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.14);
+	white-space: nowrap;
+}
+
+.game-details-tag--done {
+	background: #2e7d32;
+}
+
+.game-details-tag--pending {
+	background: #c62828;
+}
+
+/* en el teléfono la ficha no puede tapar la portada: va compacta y en una línea */
+@media (max-width: 768px) {
+	.game-details {
+		max-height: 20vh;
+		padding: 10px 12px;
+	}
+
+	.game-details-inner {
+		gap: 6px 12px;
+	}
+
+	.game-details-title {
+		font-size: 14px;
+	}
+
+	.game-details-description {
+		font-size: 12px;
+	}
+
+	.game-details-genres {
+		font-size: 11px;
+	}
+
+	.game-details-release {
+		font-size: 11px;
+	}
+
+	.game-details-tags {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+	}
+
+	.game-details-tag {
+		font-size: 10px;
+		padding: 2px 7px;
+	}
+}

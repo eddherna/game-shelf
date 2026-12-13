@@ -1,73 +1,60 @@
-# React + TypeScript + Vite
+# My Game Shelf
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA que muestra mi colección personal de videojuegos como una repisa horizontal de
+cajas 3D. Cada caja se abre para ver la portada y los géneros, y hay un buscador por
+título y un filtro por géneros.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Vite 8** + **React 19** + **TypeScript**
+- Los datos no vienen de una base de datos: se descargan en tiempo de ejecución desde
+  un **CSV publicado en Google Sheets** (`src/service/game-info.service.ts`) y se parsean
+  con `csv-parse`. Las URLs no están en el código: viven en el `.env`.
+- Tests con **Vitest**, lint con **ESLint** (typescript-eslint + react-hooks).
 
-## React Compiler
+## Configuración
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Las fuentes de datos se definen en `.env` (sin barra final en el CDN):
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+VITE_CSV_URL=https://docs.google.com/spreadsheets/d/e/.../pub?output=csv
+VITE_COVERS_CDN=https://cdn.statically.io/gh/eddherna/shelfie-img@1.1.0
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Para probarlas sin tocar el `.env` compartido, usá `.env.local` (ignorado por git).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Cómo correrla
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Requiere **Node >= 24**.
+
+```bash
+npm install      # instala dependencias
+npm run dev      # servidor de desarrollo (Vite)
+npm run build    # type-check (tsc -b) + build de producción en dist/
+npm run lint     # ESLint sobre todo el proyecto
+npm test         # Vitest (suite de filterGames)
+```
+
+## Portadas
+
+La app pide las portadas al CDN configurado en `VITE_COVERS_CDN`, por id de juego:
+
+```
+<VITE_COVERS_CDN>/<id>.webp
+```
+
+El id es el de la columna `id` del CSV (`src/service/game-info.service.ts` arma la URL). Si
+ese id no está en el CDN, el `<img>` falla y el juego se dibuja sin portada.
+
+## Estructura de carpetas
+
+```
+src/
+  App.tsx            estado y composición de la página
+  components/        Game (caja 3D) y Shelf (repisa horizontal)
+  molecules/         SearchInput y GenreComboBox (controles de filtro)
+  models/            tipos GameInfo y Shelf + factoría createGameInfo
+  service/           descarga y parseo del CSV de Google Sheets
+  utils/             filterGames, platformUtils y sus tests
+public/              favicon e imágenes estáticas
 ```

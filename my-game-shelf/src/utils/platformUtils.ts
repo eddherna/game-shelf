@@ -19,10 +19,6 @@ export const PLATFORM_CONFIG: Record<string, PlatformConfig> = {
   // Add more platforms as needed
 };
 
-export const getPlatformDisplayName = (platform: string): string => {
-  return PLATFORM_CONFIG[platform]?.displayName || platform;
-};
-
 export const getPlatformColor = (platform: string): string => {
   return PLATFORM_CONFIG[platform]?.color || "gray";
 };

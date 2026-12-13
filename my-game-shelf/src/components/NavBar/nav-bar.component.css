@@ -1,0 +1,96 @@
+/* src/components/NavBar/nav-bar.component.css */
+
+.nav-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 6px 0 12px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+	font-family: Arial, sans-serif;
+}
+
+.nav-bar-brand {
+	font-size: 20px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	color: #fff;
+}
+
+.nav-bar-status {
+	display: flex;
+	align-items: center;
+}
+
+.nav-bar-playing {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 8px;
+	border: none;
+	border-radius: 8px;
+	background: transparent;
+	color: #e6e6e6;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.nav-bar-playing:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-bar-playing:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.nav-bar-playing-label {
+	color: #b9b9b9;
+}
+
+.nav-bar-playing-title {
+	font-weight: bold;
+	color: #fff;
+}
+
+/* sin juego marcado */
+.nav-bar-rest {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 8px;
+	font-size: 13px;
+	color: #b9b9b9;
+}
+
+.nav-bar-dot.nav-bar-dot--rest {
+	background: #c62828;
+	animation: none;
+}
+
+/* punto verde que late */
+.nav-bar-dot {
+	flex: none;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #2e7d32;
+	animation: nav-bar-pulse 1.8s ease-out infinite;
+}
+
+@keyframes nav-bar-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7);
+	}
+	70%,
+	100% {
+		box-shadow: 0 0 0 8px rgba(46, 125, 50, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nav-bar-dot {
+		animation: none;
+	}
+}

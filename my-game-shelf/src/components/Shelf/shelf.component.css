@@ -7,6 +7,13 @@
   position: relative;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  /* la repisa se arrastra con el mouse: sin esto se selecciona el texto */
+  user-select: none;
+  cursor: grab;
+}
+
+.shelf-scroll:active {
+  cursor: grabbing;
 }
 
 .shelf-scroll::-webkit-scrollbar {
@@ -18,7 +25,14 @@
   flex-direction: row;
   flex-wrap: nowrap;
   width: max-content;
-  padding: clamp(14px, 3vw, 40px) var(--shelf-side-padding) 22px;
+  /* el cover abierto se agranda con la perspectiva (translateZ) y se sale por arriba:
+     sin este margen el scroll (overflow-y: hidden) corta la parte de arriba de la portada */
+  padding-top: max(clamp(14px, 3vw, 40px), calc(52px * var(--box-scale, 0.75)));
+  padding-right: var(--shelf-side-padding);
+  /* el cover abierto se agranda con la perspectiva y se sale por abajo: el margen
+     tiene que crecer con la caja o la portada queda cortada */
+  padding-bottom: calc(32px * var(--box-scale, 0.75));
+  padding-left: var(--shelf-side-padding);
   perspective: 2000px;
   gap: clamp(12px, 2.8vw, 20px);
 }

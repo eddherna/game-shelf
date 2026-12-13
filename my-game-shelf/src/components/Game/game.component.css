@@ -1,14 +1,49 @@
 /* src/components/GameComponent.css */
 
 :root {
-  --game-height: 640px;
-  --cover-height: 640px;
-  --cover-width: 390px;
-  --spine-width: 32px;
-  --case-depth: 10px;
+  /* alto que ocupan la barra, los filtros y los espacios: el CSS no lo puede medir */
+  --chrome-height: 170px;
+  /* alto reservado a la ficha flotante (si el panel queda más alto, se superpone) */
+  --panel-space: 130px;
+  --viewport-height: 100vh;
+  /* alto de la repisa por unidad de escala: 52 de padding + 640 de caja + 32 + 20 */
+  --shelf-block: 744px;
+
+  /* factor único para achicar las cajas sin tocar cada medida.
+     la portada abierta mide 450 * --box-scale en pantalla (390 de ancho + perspectiva):
+     tiene que entrar en el ancho Y en el alto de la ventana */
+  --box-scale: min(
+    0.75,
+    calc((100vw - 44px) / 450px),
+    calc(
+      (var(--viewport-height) - var(--chrome-height) - var(--panel-space) - 24px) /
+        var(--shelf-block)
+    )
+  );
+  --game-height: calc(640px * var(--box-scale));
+  --cover-height: calc(640px * var(--box-scale));
+  --cover-width: calc(390px * var(--box-scale));
+  --spine-width: calc(32px * var(--box-scale));
+  --case-depth: calc(10px * var(--box-scale));
   --case-slant: 20deg;
   --space-speed: 0.4s;
   --rotate-speed: 0.5s;
+}
+
+/* en el teléfono el alto visible es menor que 100vh (barra del navegador) */
+@supports (height: 100svh) {
+  :root {
+    --viewport-height: 100svh;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    /* la barra ocupa dos líneas en el teléfono (el filtro no) */
+    --chrome-height: 131px;
+    /* el mismo tope que la ficha: así el panel nunca tapa la portada */
+    --panel-space: 20vh;
+  }
 }
 
 .game-container {
@@ -17,24 +52,28 @@
   position: relative;
   transition: all var(--space-speed) ease-in-out;
   cursor: pointer;
-  perspective: 1200px;
+  perspective: calc(1200px * var(--box-scale));
+  /* shortcut: content-visibility:auto clips 3D (cover 390px, spine::after -10px overflow); real fix = virtualisation */
+}
+
+.game-container:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 .game-container.open-space {
   width: var(--spine-width);
-  margin-left: 15px;
-  margin-right: calc(var(--cover-width) - var(--spine-width) + 50px);
+  margin-left: calc(15px * var(--box-scale));
+  margin-right: calc(var(--cover-width) - var(--spine-width) + 50px * var(--box-scale));
 }
 
+/* zona para cerrar: va dentro de la portada, así el área sensible es
+   exactamente la que se ve en pantalla */
 .open-cover-close-zone {
   position: absolute;
-  width: calc(var(--cover-width));
-  height: 100%;
+  inset: 0;
   z-index: 1500;
-}
-
-.game-container.rotated .open-cover-close-zone {
-  transform: translateZ(160px);
+  pointer-events: auto;
 }
 
 .game-card {
@@ -48,7 +87,7 @@
 }
 
 .game-container.rotated .game-card {
-  transform: translateZ(160px) rotateY(-90deg) translateX(calc(var(--spine-width) * -1));
+  transform: translateZ(calc(160px * var(--box-scale))) rotateY(-90deg) translateX(calc(var(--spine-width) * -1));
   pointer-events: none;
 }
 
@@ -104,8 +143,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 0px 20px 0 20px;
+  gap: calc(6px * var(--box-scale));
+  padding: 0px calc(20px * var(--box-scale)) 0 calc(20px * var(--box-scale));
   overflow: hidden;
   transition: opacity 0.3s;
 }
@@ -123,7 +162,7 @@
   color: white;
   font-family: Arial, sans-serif;
   font-weight: bold;
-  font-size: 14px;
+  font-size: calc(14px * var(--box-scale));
   text-transform: uppercase;
   margin: 0;
   overflow: hidden;
@@ -135,9 +174,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
+  width: calc(52px * var(--box-scale));
   flex-shrink: 0;
-  gap: 3px;
+  gap: calc(3px * var(--box-scale));
 }
 
 .spine-platform-badge {
@@ -150,15 +189,15 @@
   mask-size: contain;
   -webkit-mask-position: center;
   mask-position: center;
-  width: 13px;
-  height: 18px;
+  width: calc(13px * var(--box-scale));
+  height: calc(18px * var(--box-scale));
   flex-shrink: 0;
   transform: rotate(-90deg);
 }
 
 .spine-platform-spacer {
-  width: 13px;
-  height: 18px;
+  width: calc(13px * var(--box-scale));
+  height: calc(18px * var(--box-scale));
   flex-shrink: 0;
   visibility: hidden;
 }
@@ -167,13 +206,12 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  padding-left: 5px;
+  padding-left: calc(5px * var(--box-scale));
 }
 
 .icon-svg {
-  position: absolute;
-  width: 18px;
-  height: 18px;
+  width: calc(18px * var(--box-scale));
+  height: calc(18px * var(--box-scale));
   background-color: white;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
@@ -189,12 +227,13 @@
 .red-variant .spine-platform-icon {
   background-color: #e60012;
   height: var(--spine-width);
-  width: 80px;
+  width: calc(80px * var(--box-scale));
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-inline-start: calc(9px * var(--box-scale)); /* (52px base - 34px group) / 2: same icon offset as non-red spines */
   flex-shrink: 0;
-  gap: 3px;
+  gap: calc(3px * var(--box-scale));
 }
 
 .cover {
@@ -206,12 +245,14 @@
   transform-origin: left;
   backface-visibility: hidden;
   pointer-events: auto;
+  /* fondo blanco mientras descarga: sin esto la franja visible parpadea al cargar */
+  background: #fff;
 }
 
 .cover.cover-no-image {
   background: #fff;
-  box-shadow: 15px 0 35px rgba(0, 0, 0, 0.35);
-  border-radius: 0 4px 4px 0;
+  box-shadow: calc(15px * var(--box-scale)) 0 calc(35px * var(--box-scale)) rgba(0, 0, 0, 0.35);
+  border-radius: 0 calc(4px * var(--box-scale)) calc(4px * var(--box-scale)) calc(4px * var(--box-scale));
 }
 
 .game-container.rotated .spine {
@@ -225,7 +266,6 @@
 .cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  box-shadow: 15px 0 35px rgba(0, 0, 0, 0.6);
-  border-radius: 0 4px 4px 0;
+  object-fit: fill;
+  box-shadow: calc(15px * var(--box-scale)) 0 calc(35px * var(--box-scale)) rgba(0, 0, 0, 0.6);
 }

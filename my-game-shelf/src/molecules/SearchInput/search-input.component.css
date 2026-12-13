@@ -14,9 +14,46 @@
     width: 100%;
 }
 
+/* el buscador toma el espacio libre de la fila */
 .searchFilters {
-    padding-right: 2%;
-    padding-left: 2%;
-width: 100%;
+    flex: 1 1 240px;
+    min-width: 0;
+    position: relative;
+}
+
+/* sugerencias de @genre: */
+.genreSuggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #2f3640;
+    border: 1px solid #8f8f8f;
+    border-radius: 10px;
+}
+
+.genreSuggestion {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 7px 10px;
+    cursor: pointer;
+}
+
+.genreSuggestion.is-active,
+.genreSuggestion:hover {
+    background: rgba(255, 255, 255, 0.14);
 }
 

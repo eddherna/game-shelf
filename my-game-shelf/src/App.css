@@ -6,38 +6,58 @@
 	align-items: center;
 	gap: clamp(12px, 2.2vw, 28px);
 	padding: clamp(12px, 2.5vw, 28px) 0 24px;
-	overflow-x: hidden;
+	/* clip en vez de hidden: hidden convierte al .app en contenedor de scroll
+	   y recortaba el desplegable de sugerencias */
+	overflow-x: clip;
 }
 
 .app > * {
 	width: min(100%, 1500px);
 }
 
-.app pre {
-	width: min(100% - 24px, 1200px);
-	max-height: 180px;
-	margin: 0 auto;
-	padding: 10px 12px;
-	overflow: auto;
-	border-radius: 10px;
-	border: 1px solid rgba(255, 255, 255, 0.1);
-	background: #101010;
-	color: #bdbdbd;
-	font-size: 11px;
-	line-height: 1.35;
+.app-message {
+	color: #fff;
+}
+
+/* buscador y filtro de generos en la misma linea */
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: clamp(10px, 1.5vw, 18px);
+	padding: 0 2%;
+	/* el desplegable de sugerencias tiene que quedar arriba de la portada abierta */
+	position: relative;
+	z-index: 20;
+}
+
+/* selector de idioma de las descripciones */
+.languageSwitch {
+	display: flex;
+	flex: 0 0 auto;
+	border: 1px solid #8f8f8f;
+	border-radius: 50px;
+	overflow: hidden;
+}
+
+.languageSwitch button {
+	background: none;
+	border: none;
+	color: #b9b9b9;
+	font-family: inherit;
+	font-size: 13px;
+	padding: 10px 14px;
+	cursor: pointer;
+}
+
+.languageSwitch button.is-active {
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
 }
 
 @media (max-width: 768px) {
 	.app {
 		gap: 10px;
 		padding-top: 10px;
-	}
-
-	.app pre {
-		width: min(100% - 16px, 1200px);
-		max-height: 120px;
-		font-size: 10px;
-		padding: 8px 9px;
-		border-radius: 8px;
 	}
 }

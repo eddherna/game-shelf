@@ -23,6 +23,38 @@
 	align-items: center;
 }
 
+/* lado derecho: botón de estadísticas + estado */
+.nav-bar-right {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.nav-bar-stats {
+	padding: 5px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 999px;
+	background: transparent;
+	color: #e6e6e6;
+	font-family: inherit;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.nav-bar-stats:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-bar-stats:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.nav-bar-stats[aria-pressed='true'] {
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+}
+
 .nav-bar-playing {
 	display: flex;
 	align-items: center;

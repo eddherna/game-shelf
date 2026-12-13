@@ -62,6 +62,7 @@ async function getAll(signal?: AbortSignal): Promise<Shelf> {
         );
     });
 
+    gamesInfo.sort((a, b) => a.title.localeCompare(b.title));
     return { gamesInfo, genres };
 }
 

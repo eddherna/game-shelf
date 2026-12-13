@@ -4,6 +4,7 @@ import "./App.css";
 import ShelfComponent from "./components/Shelf/shelf.component";
 import GameDetails from "./components/GameDetails/game-details.component";
 import NavBar from "./components/NavBar/nav-bar.component";
+import Stats from "./components/Stats/stats.component";
 import gameInfoService from "./service/game-info.service";
 import {SearchInputComponent} from "./molecules/SearchInput/search-input.component.tsx";
 import {filterGames} from "./utils";
@@ -21,6 +22,8 @@ const App: React.FC = () => {
     const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(cached ? 'ready' : 'loading');
     const [attempt, setAttempt] = useState(0);
     const [query, setQuery] = useState("");
+    // panel de estadísticas de la colección
+    const [showStats, setShowStats] = useState(false);
     // idioma de la app (textos y descripciones)
     const [language, setLanguage] = useState<Language>(readLanguage);
     const t = TEXT[language];
@@ -93,6 +96,8 @@ const App: React.FC = () => {
                 loading={status === 'loading'}
                 onOpen={setOpenGame}
                 language={language}
+                statsOpen={showStats}
+                onToggleStats={() => setShowStats((open) => !open)}
             />
 
             <div className="filters">
@@ -148,6 +153,13 @@ const App: React.FC = () => {
             )}
 
             {openGameInfo && <GameDetails game={openGameInfo} language={language} />}
+            {showStats && (
+                <Stats
+                    games={shelf.gamesInfo}
+                    language={language}
+                    onClose={() => setShowStats(false)}
+                />
+            )}
         </div>
     );
 };

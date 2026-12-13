@@ -1,0 +1,194 @@
+/* src/components/Stats/stats.component.css */
+
+/* panel flotante de estadísticas: mismo estilo que la ficha del juego */
+.stats {
+	position: fixed;
+	top: 56px;
+	right: 16px;
+	z-index: 40;
+	width: min(320px, calc(100vw - 32px));
+	max-height: calc(100vh - 72px);
+	/* el scroll lo hace la lista de generos: el titulo y el ✕ quedan siempre visibles */
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	padding: 14px 16px;
+	border-radius: 10px;
+	background: rgba(26, 26, 26, 0.96);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	color: #fff;
+	font-family: Arial, sans-serif;
+}
+
+.stats-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.stats-title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.stats-close {
+	flex: none;
+	width: 26px;
+	height: 26px;
+	border: none;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	font-size: 13px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.stats-close:hover {
+	background: rgba(255, 255, 255, 0.22);
+}
+
+.stats-close:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.stats-block {
+	margin-top: 16px;
+}
+
+/* el bloque de generos es el que se estira: su lista lleva el scroll */
+.stats-block--genres {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+}
+
+.stats-block-title {
+	margin: 0 0 8px;
+	font-size: 12px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: #b9b9b9;
+}
+
+.stats-note {
+	margin: -4px 0 8px;
+	font-size: 11px;
+	color: #8f8f8f;
+}
+
+/* barra de progreso terminados / sin terminar */
+.stats-bar {
+	display: flex;
+	height: 10px;
+	border-radius: 999px;
+	overflow: hidden;
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.stats-bar-done {
+	background: #2e7d32;
+}
+
+.stats-bar-pending {
+	background: #c62828;
+}
+
+.stats-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 12px;
+	color: #e6e6e6;
+}
+
+.stats-legend li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.stats-legend b {
+	color: #fff;
+}
+
+.stats-dot {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+}
+
+.stats-dot--done {
+	background: #2e7d32;
+}
+
+.stats-dot--pending {
+	background: #c62828;
+}
+
+.stats-total {
+	margin-left: auto;
+	color: #b9b9b9;
+}
+
+/* generos: nombre, barra y cantidad */
+.stats-genres {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow-y: auto;
+	min-height: 0;
+}
+
+.stats-genre {
+	display: grid;
+	grid-template-columns: 1fr 64px 26px;
+	align-items: center;
+	gap: 8px;
+	padding: 3px 0;
+	font-size: 12px;
+	color: #e6e6e6;
+}
+
+.stats-genre-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.stats-genre-bar {
+	height: 6px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+	overflow: hidden;
+}
+
+.stats-genre-bar span {
+	display: block;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.65);
+}
+
+.stats-genre-count {
+	text-align: right;
+	color: #b9b9b9;
+}
+
+@media (max-width: 768px) {
+	.stats {
+		top: 48px;
+		right: 12px;
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 60px);
+	}
+}
